@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "YT Smart Ad Helper Pro",
+  "version": "1.0.0",
+  "description": "Enhances the ad experience on YouTube without blocking ads.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.youtube.com/*"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "YT Smart Ad Helper Pro"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
